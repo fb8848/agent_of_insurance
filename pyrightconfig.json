@@ -1,0 +1,28 @@
+{
+  "include": ["app"],
+  "exclude": [".venv", "**/__pycache__", ".idea"],
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.11",
+  "pythonPlatform": "Linux",
+
+  "typeCheckingMode": "basic",
+  "useLibraryCodeForTypes": true,
+
+  "reportMissingTypeStubs": false,
+  "reportMissingImports": "warning",
+  "reportMissingModuleSource": false,
+  "reportGeneralTypeIssues": "warning",
+  "reportOptionalMemberAccess": "warning",
+  "reportOptionalSubscript": "warning",
+  "reportPrivateUsage": false,
+  "reportUnknownMemberType": false,
+  "reportUnknownArgumentType": false,
+  "reportUnknownVariableType": false,
+  "reportUnknownParameterType": false,
+  "reportUnusedImport": "warning",
+  "reportUnusedVariable": "warning",
+  "reportAttributeAccessIssue": "warning",
+  "reportArgumentType": "warning",
+  "reportCallIssue": "warning"
+}

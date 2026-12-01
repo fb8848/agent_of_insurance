@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ClaudeCodeTabState">
+    <option name="tabSessions">
+      <map>
+        <entry key="0">
+          <value>
+            <TabSessionState>
+              <option name="projectPath" value="C:\Users\ZhuanZ\PycharmProjects\agent-service" />
+              <option name="provider" value="claude" />
+              <option name="sessionId" value="cd12fc92-f972-4795-b781-c4a8d3dd1698" />
+              <option name="cwd" value="C:\Users\ZhuanZ\PycharmProjects\agent-service" />
+              <option name="model" value="claude-sonnet-5[1m]" />
+              <option name="permissionMode" value="default" />
+              <option name="reasoningEffort" value="max" />
+              <option name="claudeSupplierId" value="__local_settings_json__" />
+              <option name="codexSupplierId" value="__session_supplier_unavailable__" />
+              <option name="ompApprovalMode" value="" />
+              <option name="claudeUltracode" value="true" />
+            </TabSessionState>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

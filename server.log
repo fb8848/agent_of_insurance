@@ -1,0 +1,324 @@
+2026-11-20 12:10:16 [info     ] 数据库初始化成功
+2026-11-20T04:10:17.115678Z [info     ] agent_service_starting         [app.main] app_version=0.1.0
+select pg_catalog.version()
+[raw sql] ()
+select current_schema()
+[raw sql] ()
+show standard_conforming_strings
+[raw sql] ()
+BEGIN (implicit)
+SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname IN ($7::VARCHAR) AND pg_catalog.pg_class.relkind = ANY (ARRAY[$1::VARCHAR, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $6::VARCHAR
+[generated in 0.00107s] ('r', 'p', 'f', 'v', 'm', 'pg_catalog', 'chat_threads')
+COMMIT
+2026-11-20T04:10:29.031866Z [info     ] request_processed              [app.main] duration=7.4200ms method=GET path=/ request_id=54ac6603-6890-4654-80e5-bef73fc7aea8 status_code=200
+INFO:     127.0.0.1:57407 - "GET / HTTP/1.1" 200 OK
+2026-11-20T04:11:39.451910Z [info     ] request_processed              [app.main] duration=1.8500ms method=GET path=/api/v1/chat-threads request_id=87f9badf-f2d3-4d5c-98f8-6e4296eb8801 status_code=401
+INFO:     127.0.0.1:54432 - "GET /api/v1/chat-threads HTTP/1.1" 401 Unauthorized
+BEGIN (implicit)
+INSERT INTO chat_threads (id, user_id, title) VALUES ($1::UUID, $2::BIGINT, $3::VARCHAR) RETURNING chat_threads.created_at, chat_threads.updated_at
+[generated in 0.00035s] (UUID('86bf6dde-59e1-4e94-b732-dd96746b6c98'), 999888, 'e2e 验证会话')
+COMMIT
+2026-11-20T04:11:52.627190Z [info     ] chat_thread_created            [app.chat_thread.router] method=POST path=/api/v1/chat-threads request_id=9cf2a963-2b8f-49a9-8791-cd31650d5706 thread_id=86bf6dde-59e1-4e94-b732-dd96746b6c98 user_id=999888
+2026-11-20T04:11:52.634940Z [info     ] request_processed              [app.main] duration=25.2200ms method=POST path=/api/v1/chat-threads request_id=9cf2a963-2b8f-49a9-8791-cd31650d5706 status_code=201
+INFO:     192.168.28.134:54240 - "POST /api/v1/chat-threads HTTP/1.1" 201 Created
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.user_id = $1::BIGINT ORDER BY chat_threads.updated_at DESC, chat_threads.created_at DESC
+[generated in 0.00029s] (999888,)
+2026-11-20T04:11:52.890476Z [info     ] request_processed              [app.main] duration=11.5100ms method=GET path=/api/v1/chat-threads request_id=1f11e14c-73a6-47f2-82d4-ccf6ffc0166e status_code=200
+INFO:     192.168.28.134:54256 - "GET /api/v1/chat-threads HTTP/1.1" 200 OK
+ROLLBACK
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.id = $1::UUID
+[generated in 0.00038s] (UUID('86bf6dde-59e1-4e94-b732-dd96746b6c98'),)
+2026-11-20T04:11:52.999661Z [info     ] request_processed              [app.main] duration=8.2300ms method=GET path=/api/v1/chat-threads/86bf6dde-59e1-4e94-b732-dd96746b6c98/messages request_id=2b1df795-1393-4869-ad8e-5f2e00bf6be8 status_code=200
+INFO:     192.168.28.134:54258 - "GET /api/v1/chat-threads/86bf6dde-59e1-4e94-b732-dd96746b6c98/messages HTTP/1.1" 200 OK
+ROLLBACK
+BEGIN (implicit)
+UPDATE chat_threads SET title=$1::VARCHAR, updated_at=now() WHERE chat_threads.id = $2::UUID AND chat_threads.user_id = $3::BIGINT RETURNING chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at
+[generated in 0.00028s] ('改', UUID('86bf6dde-59e1-4e94-b732-dd96746b6c98'), 999888)
+COMMIT
+2026-11-20T04:11:53.060350Z [info     ] chat_thread_renamed            [app.chat_thread.router] method=PATCH path=/api/v1/chat-threads/86bf6dde-59e1-4e94-b732-dd96746b6c98 request_id=44d24938-bd95-434b-9f0a-aa4b8baf20f7 thread_id=86bf6dde-59e1-4e94-b732-dd96746b6c98 user_id=999888
+2026-11-20T04:11:53.063527Z [info     ] request_processed              [app.main] duration=17.8000ms method=PATCH path=/api/v1/chat-threads/86bf6dde-59e1-4e94-b732-dd96746b6c98 request_id=44d24938-bd95-434b-9f0a-aa4b8baf20f7 status_code=200
+INFO:     192.168.28.134:54266 - "PATCH /api/v1/chat-threads/86bf6dde-59e1-4e94-b732-dd96746b6c98 HTTP/1.1" 200 OK
+2026-11-20T04:11:53.113890Z [info     ] request_processed              [app.main] duration=0.5000ms method=POST path=/api/v1/chat-threads request_id=df1c79a6-9505-4525-b108-cb69fa3fb615 status_code=401
+INFO:     192.168.28.134:54268 - "POST /api/v1/chat-threads HTTP/1.1" 401 Unauthorized
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.id = $1::UUID
+[cached since 0.1732s ago] (UUID('86bf6dde-59e1-4e94-b732-dd96746b6c98'),)
+DELETE FROM chat_threads WHERE chat_threads.id = $1::UUID
+[generated in 0.00046s] (UUID('86bf6dde-59e1-4e94-b732-dd96746b6c98'),)
+COMMIT
+2026-11-20T04:11:53.177893Z [info     ] chat_thread_deleted            [app.chat_thread.router] method=DELETE path=/api/v1/chat-threads/86bf6dde-59e1-4e94-b732-dd96746b6c98 request_id=f3ff721f-536d-48d6-b46e-15384e6b6f5e thread_id=86bf6dde-59e1-4e94-b732-dd96746b6c98 user_id=999888
+2026-11-20T04:11:53.183416Z [info     ] request_processed              [app.main] duration=21.1400ms method=DELETE path=/api/v1/chat-threads/86bf6dde-59e1-4e94-b732-dd96746b6c98 request_id=f3ff721f-536d-48d6-b46e-15384e6b6f5e status_code=204
+INFO:     192.168.28.134:54276 - "DELETE /api/v1/chat-threads/86bf6dde-59e1-4e94-b732-dd96746b6c98 HTTP/1.1" 204 No Content
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.id = $1::UUID
+[cached since 0.275s ago] (UUID('86bf6dde-59e1-4e94-b732-dd96746b6c98'),)
+ROLLBACK
+2026-11-20T04:11:53.285342Z [info     ] request_processed              [app.main] duration=18.3000ms method=DELETE path=/api/v1/chat-threads/86bf6dde-59e1-4e94-b732-dd96746b6c98 request_id=d174dfa1-cd27-44e1-99e1-b5aa73b720b0 status_code=404
+INFO:     192.168.28.134:54292 - "DELETE /api/v1/chat-threads/86bf6dde-59e1-4e94-b732-dd96746b6c98 HTTP/1.1" 404 Not Found
+2026-11-20T04:15:08.458117Z [info     ] request_processed              [app.main] duration=0.4000ms method=GET path=/api/v1/chat-threads request_id=1b6e8751-ddd9-42aa-a588-83037303c3da status_code=401
+INFO:     127.0.0.1:58607 - "GET /api/v1/chat-threads HTTP/1.1" 401 Unauthorized
+2026-11-20T04:15:08.472157Z [info     ] request_processed              [app.main] duration=0.6800ms method=GET path=/api/v1/chat-threads request_id=5406dfb6-b959-4aa5-b844-efdc13f5f77c status_code=401
+INFO:     127.0.0.1:58608 - "GET /api/v1/chat-threads HTTP/1.1" 401 Unauthorized
+BEGIN (implicit)
+INSERT INTO chat_threads (id, user_id, title) VALUES ($1::UUID, $2::BIGINT, $3::VARCHAR) RETURNING chat_threads.created_at, chat_threads.updated_at
+[cached since 195.9s ago] (UUID('3414a3f7-5f97-44c4-86d9-16aadfe34ad9'), 9999901, '契约检查')
+COMMIT
+2026-11-20T04:15:08.482524Z [info     ] chat_thread_created            [app.chat_thread.router] method=POST path=/api/v1/chat-threads request_id=527c2386-e9cd-4507-81aa-8de898aeb9f3 thread_id=3414a3f7-5f97-44c4-86d9-16aadfe34ad9 user_id=9999901
+2026-11-20T04:15:08.484543Z [info     ] request_processed              [app.main] duration=8.1600ms method=POST path=/api/v1/chat-threads request_id=527c2386-e9cd-4507-81aa-8de898aeb9f3 status_code=201
+INFO:     127.0.0.1:58609 - "POST /api/v1/chat-threads HTTP/1.1" 201 Created
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.user_id = $1::BIGINT ORDER BY chat_threads.updated_at DESC, chat_threads.created_at DESC
+[cached since 195.6s ago] (9999901,)
+2026-11-20T04:15:08.492980Z [info     ] request_processed              [app.main] duration=4.8400ms method=GET path=/api/v1/chat-threads request_id=2b98fe38-4f28-44ca-86fb-ebe6e89b3185 status_code=200
+INFO:     127.0.0.1:58610 - "GET /api/v1/chat-threads HTTP/1.1" 200 OK
+ROLLBACK
+BEGIN (implicit)
+UPDATE chat_threads SET title=$1::VARCHAR, updated_at=now() WHERE chat_threads.id = $2::UUID AND chat_threads.user_id = $3::BIGINT RETURNING chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at
+[cached since 195.5s ago] ('改名后', UUID('3414a3f7-5f97-44c4-86d9-16aadfe34ad9'), 9999901)
+COMMIT
+2026-11-20T04:15:08.530974Z [info     ] chat_thread_renamed            [app.chat_thread.router] method=PATCH path=/api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9 request_id=c7bacc77-43e4-4817-9232-3e75c257c4c4 thread_id=3414a3f7-5f97-44c4-86d9-16aadfe34ad9 user_id=9999901
+2026-11-20T04:15:08.533970Z [info     ] request_processed              [app.main] duration=17.2700ms method=PATCH path=/api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9 request_id=c7bacc77-43e4-4817-9232-3e75c257c4c4 status_code=200
+INFO:     127.0.0.1:58611 - "PATCH /api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9 HTTP/1.1" 200 OK
+2026-11-20T04:15:08.541854Z [info     ] request_processed              [app.main] duration=4.3800ms method=PATCH path=/api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9 request_id=9d7bb99e-1dd8-42ff-88c6-55c4174a5bbf status_code=422
+INFO:     127.0.0.1:58612 - "PATCH /api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9 HTTP/1.1" 422 Unprocessable Entity
+BEGIN (implicit)
+UPDATE chat_threads SET title=$1::VARCHAR, updated_at=now() WHERE chat_threads.id = $2::UUID AND chat_threads.user_id = $3::BIGINT RETURNING chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at
+[cached since 195.5s ago] ('越权', UUID('3414a3f7-5f97-44c4-86d9-16aadfe34ad9'), 9999902)
+COMMIT
+2026-11-20T04:15:08.569939Z [info     ] request_processed              [app.main] duration=7.6500ms method=PATCH path=/api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9 request_id=61720b05-e21d-4357-95d8-5cbfcf291a7b status_code=404
+INFO:     127.0.0.1:58613 - "PATCH /api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9 HTTP/1.1" 404 Not Found
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.id = $1::UUID
+[cached since 195.6s ago] (UUID('3414a3f7-5f97-44c4-86d9-16aadfe34ad9'),)
+ROLLBACK
+2026-11-20T04:15:08.579838Z [info     ] request_processed              [app.main] duration=5.8900ms method=GET path=/api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9/messages request_id=5362e08b-a237-4975-90be-c2b5e80bd6fd status_code=404
+INFO:     127.0.0.1:58615 - "GET /api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9/messages HTTP/1.1" 404 Not Found
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.id = $1::UUID
+[cached since 195.6s ago] (UUID('3414a3f7-5f97-44c4-86d9-16aadfe34ad9'),)
+ROLLBACK
+2026-11-20T04:15:08.617022Z [info     ] request_processed              [app.main] duration=10.1800ms method=DELETE path=/api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9 request_id=6e8d7a8b-b1a3-4cc2-9c2f-a4c7661c38f8 status_code=404
+INFO:     127.0.0.1:58616 - "DELETE /api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9 HTTP/1.1" 404 Not Found
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.id = $1::UUID
+[cached since 195.6s ago] (UUID('3414a3f7-5f97-44c4-86d9-16aadfe34ad9'),)
+2026-11-20T04:15:08.626202Z [info     ] request_processed              [app.main] duration=4.9000ms method=GET path=/api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9/messages request_id=6813fee5-cc1f-4d58-adce-b0da3e68662d status_code=200
+INFO:     127.0.0.1:58617 - "GET /api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9/messages HTTP/1.1" 200 OK
+ROLLBACK
+2026-11-20T04:15:08.652718Z [info     ] request_processed              [app.main] duration=0.2400ms method=POST path=/api/v1/chat request_id=85bd4242-6f99-487b-be82-dd14a8a88959 status_code=404
+INFO:     127.0.0.1:58618 - "POST /api/v1/chat HTTP/1.1" 404 Not Found
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.id = $1::UUID
+[cached since 195.7s ago] (UUID('3414a3f7-5f97-44c4-86d9-16aadfe34ad9'),)
+DELETE FROM chat_threads WHERE chat_threads.id = $1::UUID
+[cached since 195.5s ago] (UUID('3414a3f7-5f97-44c4-86d9-16aadfe34ad9'),)
+COMMIT
+2026-11-20T04:15:08.663702Z [info     ] chat_thread_deleted            [app.chat_thread.router] method=DELETE path=/api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9 request_id=fc9db597-ad8c-41af-a936-01380be2d21e thread_id=3414a3f7-5f97-44c4-86d9-16aadfe34ad9 user_id=9999901
+2026-11-20T04:15:08.665816Z [info     ] request_processed              [app.main] duration=9.6400ms method=DELETE path=/api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9 request_id=fc9db597-ad8c-41af-a936-01380be2d21e status_code=204
+INFO:     127.0.0.1:58620 - "DELETE /api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9 HTTP/1.1" 204 No Content
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.id = $1::UUID
+[cached since 195.7s ago] (UUID('3414a3f7-5f97-44c4-86d9-16aadfe34ad9'),)
+ROLLBACK
+2026-11-20T04:15:08.674154Z [info     ] request_processed              [app.main] duration=4.7700ms method=GET path=/api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9/messages request_id=baf52641-1a68-4c71-ab35-decd3ad28e42 status_code=404
+INFO:     127.0.0.1:58621 - "GET /api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9/messages HTTP/1.1" 404 Not Found
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.id = $1::UUID
+[cached since 195.7s ago] (UUID('3414a3f7-5f97-44c4-86d9-16aadfe34ad9'),)
+ROLLBACK
+2026-11-20T04:15:08.704273Z [info     ] request_processed              [app.main] duration=6.2900ms method=DELETE path=/api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9 request_id=4d449e84-5f0d-417a-a8b1-12cd26599f8b status_code=404
+INFO:     127.0.0.1:58622 - "DELETE /api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9 HTTP/1.1" 404 Not Found
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.id = $1::UUID
+[cached since 195.7s ago] (UUID('3414a3f7-5f97-44c4-86d9-16aadfe34ad9'),)
+ROLLBACK
+2026-11-20T04:15:08.715700Z [info     ] request_processed              [app.main] duration=8.2200ms method=DELETE path=/api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9 request_id=aa64488a-7589-4f00-8e59-452439493139 status_code=404
+INFO:     127.0.0.1:58623 - "DELETE /api/v1/chat-threads/3414a3f7-5f97-44c4-86d9-16aadfe34ad9 HTTP/1.1" 404 Not Found
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.user_id = $1::BIGINT ORDER BY chat_threads.updated_at DESC, chat_threads.created_at DESC
+[cached since 277.4s ago] (9999901,)
+2026-11-20T04:16:30.318810Z [info     ] request_processed              [app.main] duration=4.2900ms method=GET path=/api/v1/chat-threads request_id=4ce9b2cc-9157-4726-a250-bae2eb912fe9 status_code=200
+INFO:     127.0.0.1:59568 - "GET /api/v1/chat-threads HTTP/1.1" 200 OK
+ROLLBACK
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.user_id = $1::BIGINT ORDER BY chat_threads.updated_at DESC, chat_threads.created_at DESC
+[cached since 296.4s ago] (2,)
+2026-11-20T04:16:49.333101Z [info     ] request_processed              [app.main] duration=7.6200ms method=GET path=/api/v1/chat-threads request_id=cd4654f8-4c6e-4db4-8eb3-1d601614f279 status_code=200
+INFO:     192.168.28.134:41312 - "GET /api/v1/chat-threads HTTP/1.1" 200 OK
+ROLLBACK
+BEGIN (implicit)
+INSERT INTO chat_threads (id, user_id, title) VALUES ($1::UUID, $2::BIGINT, $3::VARCHAR) RETURNING chat_threads.created_at, chat_threads.updated_at
+[cached since 296.7s ago] (UUID('93ce5b4f-04b7-45cc-96f9-b59a0040400a'), 2, '保险咨询')
+COMMIT
+2026-11-20T04:16:49.358015Z [info     ] chat_thread_created            [app.chat_thread.router] method=POST path=/api/v1/chat-threads request_id=df21b476-750e-4c01-9747-00c403085141 thread_id=93ce5b4f-04b7-45cc-96f9-b59a0040400a user_id=2
+2026-11-20T04:16:49.361602Z [info     ] request_processed              [app.main] duration=10.3200ms method=POST path=/api/v1/chat-threads request_id=df21b476-750e-4c01-9747-00c403085141 status_code=201
+INFO:     192.168.28.134:41328 - "POST /api/v1/chat-threads HTTP/1.1" 201 Created
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.user_id = $1::BIGINT ORDER BY chat_threads.updated_at DESC, chat_threads.created_at DESC
+[cached since 298.7s ago] (2,)
+2026-11-20T04:16:51.573735Z [info     ] request_processed              [app.main] duration=4.5100ms method=GET path=/api/v1/chat-threads request_id=47d18025-8b1f-4d0f-93af-ebbe5068a71f status_code=200
+INFO:     192.168.28.134:41344 - "GET /api/v1/chat-threads HTTP/1.1" 200 OK
+ROLLBACK
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.id = $1::UUID
+[cached since 298.7s ago] (UUID('93ce5b4f-04b7-45cc-96f9-b59a0040400a'),)
+2026-11-20T04:16:51.716224Z [info     ] request_processed              [app.main] duration=5.2200ms method=GET path=/api/v1/chat-threads/93ce5b4f-04b7-45cc-96f9-b59a0040400a/messages request_id=5627110a-1925-43b1-a902-e55eba8d0a37 status_code=200
+INFO:     192.168.28.134:41346 - "GET /api/v1/chat-threads/93ce5b4f-04b7-45cc-96f9-b59a0040400a/messages HTTP/1.1" 200 OK
+ROLLBACK
+BEGIN (implicit)
+INSERT INTO chat_threads (id, user_id, title) VALUES ($1::UUID, $2::BIGINT, $3::VARCHAR) RETURNING chat_threads.created_at, chat_threads.updated_at
+[cached since 302.7s ago] (UUID('200cdc24-cf64-4a49-83a3-10f5b1927747'), 2, '保险咨询')
+COMMIT
+2026-11-20T04:16:55.276568Z [info     ] chat_thread_created            [app.chat_thread.router] method=POST path=/api/v1/chat-threads request_id=82f514ae-f292-43c8-854b-435b2e91489a thread_id=200cdc24-cf64-4a49-83a3-10f5b1927747 user_id=2
+2026-11-20T04:16:55.282159Z [info     ] request_processed              [app.main] duration=14.7100ms method=POST path=/api/v1/chat-threads request_id=82f514ae-f292-43c8-854b-435b2e91489a status_code=201
+INFO:     192.168.28.134:41362 - "POST /api/v1/chat-threads HTTP/1.1" 201 Created
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.id = $1::UUID
+[cached since 304.5s ago] (UUID('200cdc24-cf64-4a49-83a3-10f5b1927747'),)
+DELETE FROM chat_threads WHERE chat_threads.id = $1::UUID
+[cached since 304.3s ago] (UUID('200cdc24-cf64-4a49-83a3-10f5b1927747'),)
+COMMIT
+2026-11-20T04:16:57.517028Z [info     ] chat_thread_deleted            [app.chat_thread.router] method=DELETE path=/api/v1/chat-threads/200cdc24-cf64-4a49-83a3-10f5b1927747 request_id=01bfccdd-4b20-4707-bc72-6f1aba3dd112 thread_id=200cdc24-cf64-4a49-83a3-10f5b1927747 user_id=2
+2026-11-20T04:16:57.522611Z [info     ] request_processed              [app.main] duration=13.9600ms method=DELETE path=/api/v1/chat-threads/200cdc24-cf64-4a49-83a3-10f5b1927747 request_id=01bfccdd-4b20-4707-bc72-6f1aba3dd112 status_code=204
+INFO:     192.168.28.134:41374 - "DELETE /api/v1/chat-threads/200cdc24-cf64-4a49-83a3-10f5b1927747 HTTP/1.1" 204 No Content
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.id = $1::UUID
+[cached since 304.5s ago] (UUID('93ce5b4f-04b7-45cc-96f9-b59a0040400a'),)
+2026-11-20T04:16:57.543607Z [info     ] request_processed              [app.main] duration=4.5900ms method=GET path=/api/v1/chat-threads/93ce5b4f-04b7-45cc-96f9-b59a0040400a/messages request_id=e1ab5d33-5d70-422c-8116-4ebec1cb9833 status_code=200
+INFO:     192.168.28.134:41382 - "GET /api/v1/chat-threads/93ce5b4f-04b7-45cc-96f9-b59a0040400a/messages HTTP/1.1" 200 OK
+ROLLBACK
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.id = $1::UUID
+[cached since 306.6s ago] (UUID('93ce5b4f-04b7-45cc-96f9-b59a0040400a'),)
+DELETE FROM chat_threads WHERE chat_threads.id = $1::UUID
+[cached since 306.5s ago] (UUID('93ce5b4f-04b7-45cc-96f9-b59a0040400a'),)
+COMMIT
+2026-11-20T04:16:59.627772Z [info     ] chat_thread_deleted            [app.chat_thread.router] method=DELETE path=/api/v1/chat-threads/93ce5b4f-04b7-45cc-96f9-b59a0040400a request_id=1da182f3-8e22-4118-9e58-0a8cc12ef295 thread_id=93ce5b4f-04b7-45cc-96f9-b59a0040400a user_id=2
+2026-11-20T04:16:59.631798Z [info     ] request_processed              [app.main] duration=14.8100ms method=DELETE path=/api/v1/chat-threads/93ce5b4f-04b7-45cc-96f9-b59a0040400a request_id=1da182f3-8e22-4118-9e58-0a8cc12ef295 status_code=204
+INFO:     192.168.28.134:40216 - "DELETE /api/v1/chat-threads/93ce5b4f-04b7-45cc-96f9-b59a0040400a HTTP/1.1" 204 No Content
+BEGIN (implicit)
+INSERT INTO chat_threads (id, user_id, title) VALUES ($1::UUID, $2::BIGINT, $3::VARCHAR) RETURNING chat_threads.created_at, chat_threads.updated_at
+[cached since 436.6s ago] (UUID('636ee916-6730-4b4d-a7c3-0ce87f7597ee'), 2, '保险咨询')
+COMMIT
+2026-11-20T04:19:09.333151Z [info     ] chat_thread_created            [app.chat_thread.router] method=POST path=/api/v1/chat-threads request_id=65575561-c78d-4927-83ae-889c437daafd thread_id=636ee916-6730-4b4d-a7c3-0ce87f7597ee user_id=2
+2026-11-20T04:19:09.337794Z [info     ] request_processed              [app.main] duration=80.4400ms method=POST path=/api/v1/chat-threads request_id=65575561-c78d-4927-83ae-889c437daafd status_code=201
+INFO:     192.168.28.134:46002 - "POST /api/v1/chat-threads HTTP/1.1" 201 Created
+2026-11-20T04:19:09.352688Z [info     ] request_processed              [app.main] duration=0.3300ms method=POST path=/api/v1/chat request_id=890b25bd-6484-450a-87bd-8d72da90d8d0 status_code=404
+INFO:     192.168.28.134:46006 - "POST /api/v1/chat HTTP/1.1" 404 Not Found
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.id = $1::UUID
+[cached since 439.6s ago] (UUID('636ee916-6730-4b4d-a7c3-0ce87f7597ee'),)
+2026-11-20T04:19:12.645163Z [info     ] request_processed              [app.main] duration=5.1400ms method=GET path=/api/v1/chat-threads/636ee916-6730-4b4d-a7c3-0ce87f7597ee/messages request_id=e6e47e7d-fc18-4380-9e20-b0b2ea0d36e3 status_code=200
+INFO:     192.168.28.134:46010 - "GET /api/v1/chat-threads/636ee916-6730-4b4d-a7c3-0ce87f7597ee/messages HTTP/1.1" 200 OK
+ROLLBACK
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.id = $1::UUID
+[cached since 441.7s ago] (UUID('636ee916-6730-4b4d-a7c3-0ce87f7597ee'),)
+DELETE FROM chat_threads WHERE chat_threads.id = $1::UUID
+[cached since 441.5s ago] (UUID('636ee916-6730-4b4d-a7c3-0ce87f7597ee'),)
+COMMIT
+2026-11-20T04:19:14.651735Z [info     ] chat_thread_deleted            [app.chat_thread.router] method=DELETE path=/api/v1/chat-threads/636ee916-6730-4b4d-a7c3-0ce87f7597ee request_id=9c09ce9f-219e-4542-9e9b-71b9e140a5a4 thread_id=636ee916-6730-4b4d-a7c3-0ce87f7597ee user_id=2
+2026-11-20T04:19:14.656419Z [info     ] request_processed              [app.main] duration=10.7000ms method=DELETE path=/api/v1/chat-threads/636ee916-6730-4b4d-a7c3-0ce87f7597ee request_id=9c09ce9f-219e-4542-9e9b-71b9e140a5a4 status_code=204
+INFO:     192.168.28.134:46020 - "DELETE /api/v1/chat-threads/636ee916-6730-4b4d-a7c3-0ce87f7597ee HTTP/1.1" 204 No Content
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.user_id = $1::BIGINT ORDER BY chat_threads.updated_at DESC, chat_threads.created_at DESC
+[cached since 468s ago] (2,)
+2026-11-20T04:19:40.916543Z [info     ] request_processed              [app.main] duration=5.1500ms method=GET path=/api/v1/chat-threads request_id=fd997e40-ef7c-4cfc-ac22-308cdfe36292 status_code=200
+INFO:     192.168.28.134:45068 - "GET /api/v1/chat-threads HTTP/1.1" 200 OK
+ROLLBACK
+BEGIN (implicit)
+INSERT INTO chat_threads (id, user_id, title) VALUES ($1::UUID, $2::BIGINT, $3::VARCHAR) RETURNING chat_threads.created_at, chat_threads.updated_at
+[cached since 468.3s ago] (UUID('6a5c3d6b-e133-432d-8b51-ee5ab2fdd00c'), 2, '保险咨询')
+COMMIT
+2026-11-20T04:19:40.937533Z [info     ] chat_thread_created            [app.chat_thread.router] method=POST path=/api/v1/chat-threads request_id=dca56183-292a-4f6b-ae1a-43f7b7662e36 thread_id=6a5c3d6b-e133-432d-8b51-ee5ab2fdd00c user_id=2
+2026-11-20T04:19:40.943145Z [info     ] request_processed              [app.main] duration=13.3200ms method=POST path=/api/v1/chat-threads request_id=dca56183-292a-4f6b-ae1a-43f7b7662e36 status_code=201
+INFO:     192.168.28.134:45074 - "POST /api/v1/chat-threads HTTP/1.1" 201 Created
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.id = $1::UUID
+[cached since 470.3s ago] (UUID('6a5c3d6b-e133-432d-8b51-ee5ab2fdd00c'),)
+DELETE FROM chat_threads WHERE chat_threads.id = $1::UUID
+[cached since 470.1s ago] (UUID('6a5c3d6b-e133-432d-8b51-ee5ab2fdd00c'),)
+COMMIT
+2026-11-20T04:19:43.323687Z [info     ] chat_thread_deleted            [app.chat_thread.router] method=DELETE path=/api/v1/chat-threads/6a5c3d6b-e133-432d-8b51-ee5ab2fdd00c request_id=7f2eb677-d48a-46ff-b30c-65f15d686d16 thread_id=6a5c3d6b-e133-432d-8b51-ee5ab2fdd00c user_id=2
+2026-11-20T04:19:43.327837Z [info     ] request_processed              [app.main] duration=13.2300ms method=DELETE path=/api/v1/chat-threads/6a5c3d6b-e133-432d-8b51-ee5ab2fdd00c request_id=7f2eb677-d48a-46ff-b30c-65f15d686d16 status_code=204
+INFO:     192.168.28.134:45090 - "DELETE /api/v1/chat-threads/6a5c3d6b-e133-432d-8b51-ee5ab2fdd00c HTTP/1.1" 204 No Content
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.user_id = $1::BIGINT ORDER BY chat_threads.updated_at DESC, chat_threads.created_at DESC
+[cached since 2.716e+04s ago] (2,)
+2026-11-20T11:44:31.655655Z [info     ] request_processed              [app.main] duration=100.6700ms method=GET path=/api/v1/chat-threads request_id=ceb4d81d-0f83-46c3-bf9e-4058a058d7c4 status_code=200
+INFO:     192.168.28.134:57324 - "GET /api/v1/chat-threads HTTP/1.1" 200 OK
+ROLLBACK
+BEGIN (implicit)
+INSERT INTO chat_threads (id, user_id, title) VALUES ($1::UUID, $2::BIGINT, $3::VARCHAR) RETURNING chat_threads.created_at, chat_threads.updated_at
+[cached since 2.716e+04s ago] (UUID('d9409cc9-8d5d-4179-9da5-07e8bc4a5854'), 2, '保险咨询')
+COMMIT
+2026-11-20T11:44:31.690755Z [info     ] chat_thread_created            [app.chat_thread.router] method=POST path=/api/v1/chat-threads request_id=fc774351-ff7c-443a-a183-10b062d80fc4 thread_id=d9409cc9-8d5d-4179-9da5-07e8bc4a5854 user_id=2
+2026-11-20T11:44:31.696575Z [info     ] request_processed              [app.main] duration=31.5900ms method=POST path=/api/v1/chat-threads request_id=fc774351-ff7c-443a-a183-10b062d80fc4 status_code=201
+INFO:     192.168.28.134:57332 - "POST /api/v1/chat-threads HTTP/1.1" 201 Created
+BEGIN (implicit)
+UPDATE chat_threads SET title=$1::VARCHAR, updated_at=now() WHERE chat_threads.id = $2::UUID AND chat_threads.user_id = $3::BIGINT RETURNING chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at
+[cached since 2.716e+04s ago] ('111', UUID('d9409cc9-8d5d-4179-9da5-07e8bc4a5854'), 2)
+COMMIT
+2026-11-20T11:44:36.218577Z [info     ] chat_thread_renamed            [app.chat_thread.router] method=PATCH path=/api/v1/chat-threads/d9409cc9-8d5d-4179-9da5-07e8bc4a5854 request_id=94ca6b5a-801b-458f-b97e-7cf7b071b94a thread_id=d9409cc9-8d5d-4179-9da5-07e8bc4a5854 user_id=2
+2026-11-20T11:44:36.221176Z [info     ] request_processed              [app.main] duration=20.5000ms method=PATCH path=/api/v1/chat-threads/d9409cc9-8d5d-4179-9da5-07e8bc4a5854 request_id=94ca6b5a-801b-458f-b97e-7cf7b071b94a status_code=200
+INFO:     192.168.28.134:57346 - "PATCH /api/v1/chat-threads/d9409cc9-8d5d-4179-9da5-07e8bc4a5854 HTTP/1.1" 200 OK
+BEGIN (implicit)
+SELECT chat_threads.id, chat_threads.user_id, chat_threads.title, chat_threads.created_at, chat_threads.updated_at 
+FROM chat_threads 
+WHERE chat_threads.id = $1::UUID
+[cached since 2.716e+04s ago] (UUID('d9409cc9-8d5d-4179-9da5-07e8bc4a5854'),)
+2026-11-20T11:44:37.127375Z [info     ] request_processed              [app.main] duration=5.5900ms method=GET path=/api/v1/chat-threads/d9409cc9-8d5d-4179-9da5-07e8bc4a5854/messages request_id=00efef6c-4c1b-4e57-8fc3-875c81b1ca56 status_code=200
+INFO:     192.168.28.134:57356 - "GET /api/v1/chat-threads/d9409cc9-8d5d-4179-9da5-07e8bc4a5854/messages HTTP/1.1" 200 OK
+ROLLBACK
